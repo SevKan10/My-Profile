@@ -124,8 +124,8 @@ a {
 }
 
 .profile img {
-  width: 156px;
-  height: 156px;
+  width: 250px;
+  height: 250px;
   object-fit: cover;
   border: 6px solid rgba(255, 255, 255, 0.9);
   border-radius: 50%;
