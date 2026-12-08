@@ -55,6 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeStudyProgress();
   setLanguage(currentLanguage);
   initializeTheme();
+  initializeScrollReveal();
   initializeProjectFilters();
   initializeProjectModal();
   if (!document.getElementById("github")?.hidden) {
@@ -74,6 +75,31 @@ function setLanguage(lang) {
     }
   });
   updateStudyProgressStatus();
+}
+
+function initializeScrollReveal() {
+  if (!("IntersectionObserver" in window)) {
+    return;
+  }
+
+  const sections = document.querySelectorAll("body > section");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+      } else {
+        entry.target.classList.remove("is-visible");
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -32px 0px"
+  });
+
+  sections.forEach((section) => {
+    section.classList.add("scroll-reveal");
+    observer.observe(section);
+  });
 }
 
 function initializeTheme() {
